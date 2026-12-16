@@ -1,203 +1,658 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donasi - Nookleaf Project</title>
+    <title>Support — Project Ganton & Nookleaf</title>
+    <meta name="description" content="100% voluntary support page, live funding progress, and donation transparency report for Project Ganton (CarlNX) & Nookleaf Project.">
+    <meta property="og:title" content="Support Project Ganton & Nookleaf">
+    <meta property="og:description" content="Support our ongoing development, testing, and open-source tools — plus live progress & donation report.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://donatekasaneproject.vercel.app/">
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-        .container {
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-        }
-        h1 {
-            margin-bottom: 5px;
-            font-size: 28px;
-            letter-spacing: 1px;
-        }
-        p {
-            margin-bottom: 20px;
-            color: #d1e0fc;
-            font-size: 15px;
-        }
-        
-        /* Gaya untuk Pilihan Mata Uang */
-        .currency-selector {
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-        .currency-selector select {
-            padding: 5px 10px;
-            border-radius: 5px;
-            border: none;
-            background-color: rgba(255, 255, 255, 0.9);
-            font-weight: bold;
-            cursor: pointer;
-            outline: none;
+        :root {
+            --bg-1: #0b1220;
+            --bg-2: #112233;
+            --bg-3: #0f2a24;
+            --card-bg: rgba(17, 25, 40, 0.78);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.35);
         }
 
-        /* Gaya untuk Progress Bar */
-        .progress-wrapper {
-            background-color: rgba(0, 0, 0, 0.3);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .progress-title {
-            font-size: 14px;
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top left, var(--bg-3), var(--bg-1) 55%, var(--bg-2) 100%);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 16px 48px;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 8px 0 4px;
+        }
+
+        .badge-top {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
             margin-bottom: 10px;
-            font-weight: bold;
         }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill-group {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background: var(--accent);
+            color: #042f2e;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-target {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .progress-amount-big {
+            font-size: 26px;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
         .progress-bar {
             width: 100%;
-            height: 20px;
-            background-color: #ddd;
-            border-radius: 10px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
             overflow: hidden;
             margin-bottom: 10px;
         }
+
         .progress-fill {
             height: 100%;
-            background-color: #4CAF50;
             width: 0%;
-            transition: width 0.5s ease-in-out;
-        }
-        .progress-stats {
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            color: #d1e0fc;
+            min-width: 8px;
+            background: linear-gradient(90deg, #059669, #34d399);
+            border-radius: 999px;
+            box-shadow: 0 0 14px var(--accent-glow);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Gaya untuk Tombol */
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-            transition: transform 0.2s, opacity 0.2s;
-            box-sizing: border-box;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
         }
+
+        .progress-stats strong {
+            color: var(--text-main);
+        }
+
+        .rate-note {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14.5px;
+            gap: 8px;
+            transition: transform 0.18s ease, filter 0.18s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+        }
+
         .btn:hover {
             transform: translateY(-2px);
-            opacity: 0.95;
+            filter: brightness(1.06);
         }
-        .btn-tako { background-color: #e53935; }
-        .btn-saweria { background-color: #d4af37; }
-        .btn-wa { background-color: #25D366; }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            opacity: 0.9;
+            background: rgba(0, 0, 0, 0.24);
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-kofi { background: linear-gradient(135deg, #29abe0, #1a7fb0); }
+        .btn-tako { background: linear-gradient(135deg, #e53935, #c62828); }
+        .btn-saweria { background: linear-gradient(135deg, #d99b1e, #b87e0e); }
+        .btn-wa { background: linear-gradient(135deg, #22c55e, #15803d); }
+
+        .manual-note {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: -4px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .count-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .donor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .donor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            gap: 10px;
+        }
+
+        .donor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .donor-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .donor-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag-method {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .tag-paypal { background: rgba(0, 112, 186, 0.25); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .tag-kofi { background: rgba(41, 171, 224, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .tag-tako { background: rgba(229, 57, 53, 0.22); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.3); }
+        .tag-other { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+        .donor-amount {
+            font-size: 14px;
+            font-weight: 800;
+            color: #6ee7b7;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .donor-amount small {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-top: 4px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Nookleaf Project</h1>
-        <p>Dukung terus pengembangan sistem kami!</p>
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <span class="badge-top">🍃 Nookleaf • MoeDev • Project Ganton</span>
+            <h1 id="page-title">Support Project Ganton</h1>
+            <p id="subtitle">Dukungan 100% sukarela — seluruh port & tool tetap gratis untuk semua. Setiap kontribusi membantu biaya dev tools, testing, dan update ke depan.</p>
+        </header>
 
-        <!-- Dropdown Pilih Mata Uang -->
-        <div class="currency-selector">
-            <label for="currency-select">Tampilkan Saldo dalam: </label>
-            <select id="currency-select" onchange="updateDisplay()">
-                <option value="IDR">🇮🇩 Rupiah (IDR)</option>
-                <option value="USD">🇺🇸 Dollar (USD)</option>
-            </select>
+        <!-- Toggle Mata Uang & Bahasa -->
+        <div class="controls-bar">
+            <div class="pill-group" role="group" aria-label="Currency">
+                <button class="pill-btn active" id="curr-IDR" onclick="setCurrency('IDR')">🇮🇩 IDR</button>
+                <button class="pill-btn" id="curr-USD" onclick="setCurrency('USD')">🇺🇸 USD</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Language">
+                <button class="pill-btn active" id="lang-id" onclick="setLanguage('id')">ID</button>
+                <button class="pill-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+            </div>
         </div>
 
-        <!-- Progress Bar Section -->
-        <div class="progress-wrapper">
-            <div class="progress-title" id="target-amount">Target Donasi: Rp 10.000.000</div>
+        <!-- Progress Card -->
+        <section class="card">
+            <div class="progress-header">
+                <span class="progress-label" id="lbl-collected">Total Terkumpul</span>
+                <span class="progress-target" id="target-amount">Target: Rp 10.000.000</span>
+            </div>
+            <div class="progress-amount-big" id="current-amount">Rp 0</div>
+
             <div class="progress-bar">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
+
             <div class="progress-stats">
-                <span id="current-amount">Terkumpul: Rp 0</span>
-                <span id="percentage">0%</span>
+                <span id="remaining-amount">Sisa target: Rp 0</span>
+                <strong id="percentage">0%</strong>
             </div>
-        </div>
 
-        <a href="https://tako.id/hananookleafproject/gift" class="btn btn-tako" target="_blank">🐙 Traktir Tako</a>
-        <a href="https://saweria.co/tetoyapping29312" class="btn btn-saweria" target="_blank">💸 Top Up via Saweria</a>
-        <a href="https://wa.me/6282157833066?text=Halo%20Zaki,%20saya%20ingin%20berdonasi%20secara%20manual%20untuk%20Nookleaf%20Project" class="btn btn-wa" target="_blank">📱 Manual via WhatsApp</a>
-    </div>
+            <div class="rate-note">
+                <span id="rate-info">Kurs acuan: 1 USD = Rp 16.000</span>
+                <span id="last-updated">Update: 16 Des 2026</span>
+            </div>
+        </section>
 
-    <!-- Script Kalkulasi Otomatis & Ganti Mata Uang -->
+        <!-- Donation Links -->
+        <section class="btn-stack">
+            <a href="https://ko-fi.com/projectganton" class="btn btn-kofi" target="_blank" rel="noopener noreferrer">
+                <span class="btn-left">☕ <span id="btn-kofi-text">Dukung via Ko-fi</span></span>
+                <span class="btn-sub">International</span>
+            </a>
+            <a href="https://tako.id/hananookleafproject/gift" class="btn btn-tako" target="_blank" rel="noopener noreferrer">
+                <span class="btn-left">🐙 <span id="btn-tako-text">Traktir via Tako</span></span>
+                <span class="btn-sub">ID & Int'l / PayPal</span>
+            </a>
+            <a href="https://saweria.co/tetoyapping29312" class="btn btn-saweria" target="_blank" rel="noopener noreferrer">
+                <span class="btn-left">💸 <span id="btn-saweria-text">Dukung via Saweria</span></span>
+                <span class="btn-sub">QRIS / E-Wallet</span>
+            </a>
+            <a href="https://wa.me/6282157833066?text=Halo%20Zaki,%20saya%20ingin%20berdonasi%20secara%20manual%20untuk%20Project%20Ganton%20/%20Nookleaf" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+                <span class="btn-left">📱 <span id="btn-wa-text">Manual Payment (WhatsApp)</span></span>
+                <span class="btn-sub">QRIS / Bank / PayPal</span>
+            </a>
+            <p class="manual-note" id="manual-note">
+                Atau DM admin langsung di Discord untuk QRIS / Bank Transfer / E-Wallet / PayPal.
+            </p>
+        </section>
+
+        <!-- Laporan / Transparansi Donasi -->
+        <section class="card">
+            <div class="section-title">
+                <h2 id="lbl-report-title">🧾 Laporan Donasi Masuk</h2>
+                <span class="count-badge" id="donor-count">0 Catatan</span>
+            </div>
+            <div class="donor-list" id="donor-list"></div>
+        </section>
+
+        <footer class="footer" id="footer-note">
+            Terima kasih telah menjadi bagian dari komunitas dan mendukung perjalanan kami! 💚
+        </footer>
+    </main>
+
     <script>
-        // ==========================================
-        // 1. ATUR SALDO DAN KURS DI SINI
-        // ==========================================
-        const saldoTakoUSD = 2.80;
-        const saldoSafelinkuUSD = 1.810883;
-        const saldoTakoIDR = 9800; // Donasi yang masuk dalam bentuk Rupiah
-        
-        const kursUSDkeIDR = 15500; // Kurs tukar 1 USD ke IDR
-        const targetIDR = 10000000; // Target 10 Juta Rupiah
+        // ==========================================================
+        // 1. PUSAT DATA DONASI — CUKUP EDIT BAGIAN INI SAJA!
+        // ==========================================================
+        const CONFIG = {
+            kursUSDkeIDR: 16000,   // Kurs acuan 1 USD = Rp 16.000 (sinkron dgn SafelinkU)
+            targetIDR: 10000000,   // Target Rp 10.000.000
+            lastUpdatedID: "16 Des 2026",
+            lastUpdatedEN: "Dec 16, 2026"
+        };
 
-        // ==========================================
-        // 2. LOGIKA PERHITUNGAN
-        // ==========================================
-        // Hitung semua ke base Rupiah (IDR)
-        const totalUSD_to_IDR = (saldoTakoUSD + saldoSafelinkuUSD) * kursUSDkeIDR;
-        const totalKeseluruhanIDR = totalUSD_to_IDR + saldoTakoIDR;
-        
-        // Hitung semua ke base Dollar (USD)
-        const targetUSD = targetIDR / kursUSDkeIDR;
-        const totalKeseluruhanUSD = totalKeseluruhanIDR / kursUSDkeIDR;
-
-        // Persentase Progres
-        let persentase = (totalKeseluruhanIDR / targetIDR) * 100;
-        if (persentase > 100) persentase = 100; // Maksimal tampilan bar 100%
-
-        // ==========================================
-        // 3. FUNGSI UPDATE TAMPILAN
-        // ==========================================
-        function updateDisplay() {
-            const currency = document.getElementById('currency-select').value;
-            const targetEl = document.getElementById('target-amount');
-            const currentEl = document.getElementById('current-amount');
-            
-            // Format angka ke mata uang yang dipilih
-            if (currency === 'IDR') {
-                targetEl.innerText = 'Target Donasi: ' + formatCurrency(targetIDR, 'IDR');
-                currentEl.innerText = 'Terkumpul: ' + formatCurrency(totalKeseluruhanIDR, 'IDR');
-            } else {
-                targetEl.innerText = 'Target Donasi: ' + formatCurrency(targetUSD, 'USD');
-                currentEl.innerText = 'Terkumpul: ' + formatCurrency(totalKeseluruhanUSD, 'USD');
+        const DONATIONS = [
+            {
+                // Discord ID: 665565093676711956
+                name: "Discord Supporter #1 (Project Ganton)",
+                method: "PayPal",
+                tagClass: "tag-paypal",
+                date: "Des 2026",
+                amountUSD: 30.38,
+                amountIDR: 0
+            },
+            {
+                // Discord ID: 461519918454538240
+                name: "Discord Supporter #2 (Project Ganton)",
+                method: "PayPal",
+                tagClass: "tag-paypal",
+                date: "Des 2026",
+                amountUSD: 6.19,
+                amountIDR: 0
+            },
+            {
+                name: "Akumulasi Saldo Tako (USD)",
+                method: "Tako",
+                tagClass: "tag-tako",
+                date: "Saldo Awal",
+                amountUSD: 2.80,
+                amountIDR: 0
+            },
+            {
+                name: "Akumulasi Saldo Tako (IDR)",
+                method: "Tako",
+                tagClass: "tag-tako",
+                date: "Saldo Awal",
+                amountUSD: 0,
+                amountIDR: 9800
+            },
+            {
+                name: "Akumulasi Safelinku",
+                method: "Safelinku",
+                tagClass: "tag-other",
+                date: "16 Des 2026",
+                amountUSD: 1.410783,
+                amountIDR: 0
             }
-            
-            // Update bar progres
-            document.getElementById('progress-fill').style.width = persentase + '%';
-            document.getElementById('percentage').innerText = persentase.toFixed(2) + '%';
+        ];
+
+        // ==========================================================
+        // 2. KAMUS BAHASA (ID / EN)
+        // ==========================================================
+        const I18N = {
+            id: {
+                title: "Support Project Ganton",
+                subtitle: "Dukungan 100% sukarela — seluruh port & tool tetap gratis untuk semua. Setiap kontribusi membantu biaya dev tools, testing, dan update ke depan.",
+                collected: "Total Terkumpul",
+                targetPrefix: "Target: ",
+                remainingPrefix: "Sisa target: ",
+                reached: "Target tercapai! 🎉",
+                ratePrefix: "Kurs acuan: 1 USD = ",
+                updatedPrefix: "Update: ",
+                kofi: "Dukung via Ko-fi",
+                tako: "Traktir via Tako",
+                saweria: "Dukung via Saweria",
+                wa: "Manual Payment (WhatsApp)",
+                manualNote: "Atau DM admin langsung di Discord untuk QRIS / Bank Transfer / E-Wallet / PayPal.",
+                reportTitle: "🧾 Laporan Donasi Masuk",
+                recordsSuffix: " Catatan",
+                footer: "Terima kasih telah menjadi bagian dari komunitas dan mendukung perjalanan kami! 💚"
+            },
+            en: {
+                title: "Support Project Ganton",
+                subtitle: "Support is 100% voluntary — this port and its tools will always remain free for everyone. Every tip helps cover dev tools, testing, and future updates.",
+                collected: "Total Raised",
+                targetPrefix: "Goal: ",
+                remainingPrefix: "Remaining: ",
+                reached: "Goal reached! 🎉",
+                ratePrefix: "Ref. rate: 1 USD = ",
+                updatedPrefix: "Updated: ",
+                kofi: "Support via Ko-fi",
+                tako: "Tip via Tako",
+                saweria: "Support via Saweria",
+                wa: "Manual Payment (WhatsApp)",
+                manualNote: "Or DM an admin directly on Discord for QRIS / Bank Transfer / E-Wallet / PayPal.",
+                reportTitle: "🧾 Incoming Donation Report",
+                recordsSuffix: " Entries",
+                footer: "Thank you for being part of the community and supporting our journey! 💚"
+            }
+        };
+
+        // ==========================================================
+        // 3. STATE & KALKULASI OTOMATIS
+        // ==========================================================
+        let currentCurrency = "IDR";
+        let currentLang = "id";
+
+        function calculateTotals() {
+            let totalIDR = 0;
+            for (const item of DONATIONS) {
+                totalIDR += (item.amountUSD || 0) * CONFIG.kursUSDkeIDR + (item.amountIDR || 0);
+            }
+            const totalUSD = totalIDR / CONFIG.kursUSDkeIDR;
+            const targetUSD = CONFIG.targetIDR / CONFIG.kursUSDkeIDR;
+            const remainingIDR = Math.max(0, CONFIG.targetIDR - totalIDR);
+            const remainingUSD = remainingIDR / CONFIG.kursUSDkeIDR;
+            const percentage = Math.min(100, (totalIDR / CONFIG.targetIDR) * 100);
+
+            return { totalIDR, totalUSD, targetUSD, remainingIDR, remainingUSD, percentage };
         }
 
         function formatCurrency(amount, curr) {
-            return new Intl.NumberFormat(curr === 'IDR' ? 'id-ID' : 'en-US', {
-                style: 'currency',
+            return new Intl.NumberFormat(curr === "IDR" ? "id-ID" : "en-US", {
+                style: "currency",
                 currency: curr,
-                minimumFractionDigits: curr === 'IDR' ? 0 : 2,
-                maximumFractionDigits: curr === 'IDR' ? 0 : 2
+                minimumFractionDigits: curr === "IDR" ? 0 : 2,
+                maximumFractionDigits: curr === "IDR" ? 0 : 2
             }).format(amount);
         }
 
-        // Jalankan fungsi saat halaman pertama kali dimuat
-        updateDisplay();
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            document.getElementById("curr-IDR").classList.toggle("active", curr === "IDR");
+            document.getElementById("curr-USD").classList.toggle("active", curr === "USD");
+            render();
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.getElementById("lang-id").classList.toggle("active", lang === "id");
+            document.getElementById("lang-en").classList.toggle("active", lang === "en");
+            render();
+        }
+
+        function render() {
+            const t = I18N[currentLang];
+            const stats = calculateTotals();
+
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("subtitle").textContent = t.subtitle;
+            document.getElementById("lbl-collected").textContent = t.collected;
+            document.getElementById("btn-kofi-text").textContent = t.kofi;
+            document.getElementById("btn-tako-text").textContent = t.tako;
+            document.getElementById("btn-saweria-text").textContent = t.saweria;
+            document.getElementById("btn-wa-text").textContent = t.wa;
+            document.getElementById("manual-note").textContent = t.manualNote;
+            document.getElementById("lbl-report-title").textContent = t.reportTitle;
+            document.getElementById("donor-count").textContent = DONATIONS.length + t.recordsSuffix;
+            document.getElementById("footer-note").textContent = t.footer;
+
+            if (currentCurrency === "IDR") {
+                document.getElementById("target-amount").textContent =
+                    t.targetPrefix + formatCurrency(CONFIG.targetIDR, "IDR");
+                document.getElementById("current-amount").textContent =
+                    formatCurrency(stats.totalIDR, "IDR");
+                document.getElementById("remaining-amount").textContent =
+                    stats.remainingIDR > 0
+                        ? t.remainingPrefix + formatCurrency(stats.remainingIDR, "IDR")
+                        : t.reached;
+            } else {
+                document.getElementById("target-amount").textContent =
+                    t.targetPrefix + formatCurrency(stats.targetUSD, "USD");
+                document.getElementById("current-amount").textContent =
+                    formatCurrency(stats.totalUSD, "USD");
+                document.getElementById("remaining-amount").textContent =
+                    stats.remainingUSD > 0
+                        ? t.remainingPrefix + formatCurrency(stats.remainingUSD, "USD")
+                        : t.reached;
+            }
+
+            document.getElementById("progress-fill").style.width = stats.percentage.toFixed(2) + "%";
+            document.getElementById("percentage").textContent = stats.percentage.toFixed(2) + "%";
+            document.getElementById("rate-info").textContent =
+                t.ratePrefix + formatCurrency(CONFIG.kursUSDkeIDR, "IDR");
+            document.getElementById("last-updated").textContent =
+                t.updatedPrefix + (currentLang === "id" ? CONFIG.lastUpdatedID : CONFIG.lastUpdatedEN);
+
+            const listEl = document.getElementById("donor-list");
+            listEl.innerHTML = "";
+
+            for (const item of DONATIONS) {
+                const itemIDR = (item.amountUSD || 0) * CONFIG.kursUSDkeIDR + (item.amountIDR || 0);
+                const itemUSD = itemIDR / CONFIG.kursUSDkeIDR;
+
+                const mainVal = currentCurrency === "IDR"
+                    ? formatCurrency(itemIDR, "IDR")
+                    : formatCurrency(itemUSD, "USD");
+
+                const origVal = item.amountUSD > 0
+                    ? formatCurrency(item.amountUSD, "USD")
+                    : formatCurrency(item.amountIDR, "IDR");
+
+                const showSub = (currentCurrency === "IDR" && item.amountUSD > 0) ||
+                                (currentCurrency === "USD" && item.amountIDR > 0);
+
+                const row = document.createElement("div");
+                row.className = "donor-item";
+                row.innerHTML = `
+                    <div class="donor-info">
+                        <span class="donor-name">${item.name}</span>
+                        <span class="donor-meta">
+                            <span class="tag-method ${item.tagClass}">${item.method}</span>
+                            <span>${item.date}</span>
+                        </span>
+                    </div>
+                    <div class="donor-amount">
+                        +${mainVal}
+                        ${showSub ? `<small>(${origVal})</small>` : ""}
+                    </div>
+                `;
+                listEl.appendChild(row);
+            }
+        }
+
+        render();
     </script>
 </body>
 </html>
