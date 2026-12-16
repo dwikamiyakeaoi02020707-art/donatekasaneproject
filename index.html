@@ -6,7 +6,7 @@
     <title>Support — Project Ganton & Nookleaf</title>
     <meta name="description" content="100% voluntary support page, live funding progress, and donation transparency report for Project Ganton (CarlNX) & Nookleaf Project.">
     <meta property="og:title" content="Support Project Ganton & Nookleaf">
-    <meta property="og:description" content="Support our ongoing development, testing, and open-source tools — plus live progress & donation report.">
+    <meta property="og:description" content="Support our ongoing development, testing, and open-source tools — plus live progress & transparent donation report.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://donatekasaneproject.vercel.app/">
     <style>
@@ -179,6 +179,35 @@
             color: var(--text-main);
         }
 
+        .source-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .summary-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .summary-box span {
+            display: block;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .summary-box strong {
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
         .rate-note {
             margin-top: 10px;
             padding-top: 10px;
@@ -291,7 +320,7 @@
         .donor-info {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
             min-width: 0;
         }
 
@@ -305,12 +334,17 @@
         }
 
         .donor-meta {
-            font-size: 11.5px;
+            font-size: 11px;
             color: var(--text-muted);
             display: flex;
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+        }
+
+        .donor-note {
+            font-size: 11px;
+            color: #fde68a;
         }
 
         .tag-method {
@@ -387,6 +421,22 @@
                 <strong id="percentage">0%</strong>
             </div>
 
+            <!-- Ringkasan Valid Per Sumber (Anti Double-Count) -->
+            <div class="source-summary">
+                <div class="summary-box">
+                    <span>Tako</span>
+                    <strong id="sum-tako">Rp 0</strong>
+                </div>
+                <div class="summary-box">
+                    <span>PayPal Direct</span>
+                    <strong id="sum-paypal">Rp 0</strong>
+                </div>
+                <div class="summary-box">
+                    <span>Safelinku</span>
+                    <strong id="sum-safelinku">Rp 0</strong>
+                </div>
+            </div>
+
             <div class="rate-note">
                 <span id="rate-info">Kurs acuan: 1 USD = Rp 16.000</span>
                 <span id="last-updated">Update: 16 Des 2026</span>
@@ -433,6 +483,8 @@
     <script>
         // ==========================================================
         // 1. PUSAT DATA DONASI — CUKUP EDIT BAGIAN INI SAJA!
+        //    group: "tako" | "paypal" | "safelinku"
+        //    (Setiap transaksi hanya dicatat 1x — tidak ada double-count)
         // ==========================================================
         const CONFIG = {
             kursUSDkeIDR: 16000,   // Kurs acuan 1 USD = Rp 16.000 (sinkron dgn SafelinkU)
@@ -443,44 +495,94 @@
 
         const DONATIONS = [
             {
-                // Discord ID: 665565093676711956
-                name: "Discord Supporter #1 (Project Ganton)",
-                method: "PayPal",
+                nameID: "@kenkk2006",
+                nameEN: "@kenkk2006",
+                noteID: "⏳ PayPal on hold s/d 20 Des 2026",
+                noteEN: "⏳ PayPal on hold until Dec 20, 2026",
+                group: "tako",
+                method: "Tako • PayPal",
                 tagClass: "tag-paypal",
-                date: "Des 2026",
-                amountUSD: 30.38,
-                amountIDR: 0
+                dateID: "13 Des 2026",
+                dateEN: "Dec 13, 2026",
+                amountUSD: 0,
+                amountIDR: 500000
             },
             {
                 // Discord ID: 461519918454538240
-                name: "Discord Supporter #2 (Project Ganton)",
+                nameID: "Discord Supporter (Project Ganton)",
+                nameEN: "Discord Supporter (Project Ganton)",
+                noteID: "",
+                noteEN: "",
+                group: "paypal",
                 method: "PayPal",
                 tagClass: "tag-paypal",
-                date: "Des 2026",
+                dateID: "Des 2026",
+                dateEN: "Dec 2026",
                 amountUSD: 6.19,
                 amountIDR: 0
             },
             {
-                name: "Akumulasi Saldo Tako (USD)",
+                nameID: "Special Week (2x Gift)",
+                nameEN: "Special Week (2x Gift)",
+                noteID: "",
+                noteEN: "",
+                group: "tako",
                 method: "Tako",
                 tagClass: "tag-tako",
-                date: "Saldo Awal",
-                amountUSD: 2.80,
-                amountIDR: 0
-            },
-            {
-                name: "Akumulasi Saldo Tako (IDR)",
-                method: "Tako",
-                tagClass: "tag-tako",
-                date: "Saldo Awal",
+                dateID: "22 Agu 2026",
+                dateEN: "Aug 22, 2026",
                 amountUSD: 0,
-                amountIDR: 9800
+                amountIDR: 15000
             },
             {
-                name: "Akumulasi Safelinku",
+                nameID: "Hanz",
+                nameEN: "Hanz",
+                noteID: "",
+                noteEN: "",
+                group: "tako",
+                method: "Tako",
+                tagClass: "tag-tako",
+                dateID: "21 Agu 2026",
+                dateEN: "Aug 21, 2026",
+                amountUSD: 0,
+                amountIDR: 52000
+            },
+            {
+                nameID: "N",
+                nameEN: "N",
+                noteID: "",
+                noteEN: "",
+                group: "tako",
+                method: "Tako",
+                tagClass: "tag-tako",
+                dateID: "20 Agu 2026",
+                dateEN: "Aug 20, 2026",
+                amountUSD: 0,
+                amountIDR: 10000
+            },
+            {
+                nameID: "@SandyA7X",
+                nameEN: "@SandyA7X",
+                noteID: "",
+                noteEN: "",
+                group: "tako",
+                method: "Tako",
+                tagClass: "tag-tako",
+                dateID: "19 Agu 2026",
+                dateEN: "Aug 19, 2026",
+                amountUSD: 0,
+                amountIDR: 50000
+            },
+            {
+                nameID: "Saldo Safelinku",
+                nameEN: "Safelinku Balance",
+                noteID: "",
+                noteEN: "",
+                group: "safelinku",
                 method: "Safelinku",
                 tagClass: "tag-other",
-                date: "16 Des 2026",
+                dateID: "16 Des 2026",
+                dateEN: "Dec 16, 2026",
                 amountUSD: 1.410783,
                 amountIDR: 0
             }
@@ -534,18 +636,29 @@
         let currentCurrency = "IDR";
         let currentLang = "id";
 
+        function toIDR(item) {
+            return (item.amountUSD || 0) * CONFIG.kursUSDkeIDR + (item.amountIDR || 0);
+        }
+
         function calculateTotals() {
             let totalIDR = 0;
+            const byGroupIDR = { tako: 0, paypal: 0, safelinku: 0 };
+
             for (const item of DONATIONS) {
-                totalIDR += (item.amountUSD || 0) * CONFIG.kursUSDkeIDR + (item.amountIDR || 0);
+                const valIDR = toIDR(item);
+                totalIDR += valIDR;
+                if (byGroupIDR[item.group] !== undefined) {
+                    byGroupIDR[item.group] += valIDR;
+                }
             }
+
             const totalUSD = totalIDR / CONFIG.kursUSDkeIDR;
             const targetUSD = CONFIG.targetIDR / CONFIG.kursUSDkeIDR;
             const remainingIDR = Math.max(0, CONFIG.targetIDR - totalIDR);
             const remainingUSD = remainingIDR / CONFIG.kursUSDkeIDR;
             const percentage = Math.min(100, (totalIDR / CONFIG.targetIDR) * 100);
 
-            return { totalIDR, totalUSD, targetUSD, remainingIDR, remainingUSD, percentage };
+            return { totalIDR, totalUSD, targetUSD, remainingIDR, remainingUSD, percentage, byGroupIDR };
         }
 
         function formatCurrency(amount, curr) {
@@ -555,6 +668,12 @@
                 minimumFractionDigits: curr === "IDR" ? 0 : 2,
                 maximumFractionDigits: curr === "IDR" ? 0 : 2
             }).format(amount);
+        }
+
+        function formatBySelected(valIDR) {
+            return currentCurrency === "IDR"
+                ? formatCurrency(valIDR, "IDR")
+                : formatCurrency(valIDR / CONFIG.kursUSDkeIDR, "USD");
         }
 
         function setCurrency(curr) {
@@ -608,6 +727,11 @@
                         : t.reached;
             }
 
+            // Ringkasan per sumber
+            document.getElementById("sum-tako").textContent = formatBySelected(stats.byGroupIDR.tako);
+            document.getElementById("sum-paypal").textContent = formatBySelected(stats.byGroupIDR.paypal);
+            document.getElementById("sum-safelinku").textContent = formatBySelected(stats.byGroupIDR.safelinku);
+
             document.getElementById("progress-fill").style.width = stats.percentage.toFixed(2) + "%";
             document.getElementById("percentage").textContent = stats.percentage.toFixed(2) + "%";
             document.getElementById("rate-info").textContent =
@@ -615,16 +739,13 @@
             document.getElementById("last-updated").textContent =
                 t.updatedPrefix + (currentLang === "id" ? CONFIG.lastUpdatedID : CONFIG.lastUpdatedEN);
 
+            // Render daftar donasi
             const listEl = document.getElementById("donor-list");
             listEl.innerHTML = "";
 
             for (const item of DONATIONS) {
-                const itemIDR = (item.amountUSD || 0) * CONFIG.kursUSDkeIDR + (item.amountIDR || 0);
-                const itemUSD = itemIDR / CONFIG.kursUSDkeIDR;
-
-                const mainVal = currentCurrency === "IDR"
-                    ? formatCurrency(itemIDR, "IDR")
-                    : formatCurrency(itemUSD, "USD");
+                const itemIDR = toIDR(item);
+                const mainVal = formatBySelected(itemIDR);
 
                 const origVal = item.amountUSD > 0
                     ? formatCurrency(item.amountUSD, "USD")
@@ -633,15 +754,20 @@
                 const showSub = (currentCurrency === "IDR" && item.amountUSD > 0) ||
                                 (currentCurrency === "USD" && item.amountIDR > 0);
 
+                const name = currentLang === "id" ? item.nameID : item.nameEN;
+                const date = currentLang === "id" ? item.dateID : item.dateEN;
+                const note = currentLang === "id" ? item.noteID : item.noteEN;
+
                 const row = document.createElement("div");
                 row.className = "donor-item";
                 row.innerHTML = `
                     <div class="donor-info">
-                        <span class="donor-name">${item.name}</span>
+                        <span class="donor-name">${name}</span>
                         <span class="donor-meta">
                             <span class="tag-method ${item.tagClass}">${item.method}</span>
-                            <span>${item.date}</span>
+                            <span>${date}</span>
                         </span>
+                        ${note ? `<span class="donor-note">${note}</span>` : ""}
                     </div>
                     <div class="donor-amount">
                         +${mainVal}
